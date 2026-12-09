@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Untuk kita💖</title>
+  <meta property="og:title" content="Untuk kita 💖">
+  <meta property="og:description" content="Coba buka sebentar nah, ada sesuatu yang mau kusampaikan...">
+  <meta property="og:type" content="website">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%;overflow:hidden}
+    body{font-family:'Nunito',sans-serif;color:#6b3a3a;background:linear-gradient(160deg,#ffe3d6,#ffd0d8 55%,#fff0c9)}
+    .blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.7;animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+    .b1{width:60vmax;height:60vmax;left:-20vmax;top:-20vmax;background:#ffb8c4}
+    .b2{width:50vmax;height:50vmax;right:-15vmax;bottom:-18vmax;background:#ffd98f;animation-delay:-5s}
+    .b3{width:35vmax;height:35vmax;right:5vmax;top:-10vmax;background:#ffc9a8;animation-delay:-8s}
+    @keyframes drift{to{transform:translate(6vmax,5vmax) scale(1.12)}}
+    canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+    .screen{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .6s,transform .6s}
+    .hidden{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.92)}
+
+    /* Tombol Kontrol Musik Pojok Kanan Atas */
+    #music-btn{
+      position:fixed;top:18px;right:18px;z-index:20;
+      width:42px;height:42px;border-radius:50%;
+      background:rgba(255,250,243,.85);border:1px solid #ffd0d8;
+      box-shadow:0 4px 12px rgba(210,80,100,.2);
+      font-size:18px;display:none;place-items:center;cursor:pointer;
+      transition:transform .2s;
+    }
+    #music-btn:active{transform:scale(.9)}
+
+    #intro{cursor:pointer;touch-action:manipulation}
+    .gift{width:170px;height:170px;border-radius:46% 54% 50% 50%/55% 50% 50% 45%;background:linear-gradient(145deg,#ff9bb0,#ff6f8f);display:grid;place-items:center;box-shadow:0 20px 40px -10px rgba(255,90,130,.5),inset 0 -10px 20px rgba(200,40,80,.25);animation:bob 2.4s ease-in-out infinite;pointer-events:none}
+    .gift svg{width:84px;fill:#fff3ea;animation:pulse 1.4s infinite}
+    @keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+    #intro h1{font-family:'Caveat',cursive;font-size:clamp(2.6rem,11vw,3.6rem);margin-top:34px;line-height:1;color:#d23f67;pointer-events:none}
+    #intro p{margin-top:10px;font-weight:600;opacity:.75;pointer-events:none}
+
+    .card{position:relative;width:min(380px,100%);padding:42px 26px 30px;background:#fffaf3;border-radius:34px;transform:rotate(-2deg);box-shadow:0 26px 50px -18px rgba(210,80,100,.45);animation:pop .8s cubic-bezier(.3,1.5,.5,1)}
+    @keyframes pop{from{opacity:0;transform:scale(.7) rotate(6deg)}}
+    .tape{position:absolute;top:-16px;left:50%;width:110px;height:32px;margin-left:-55px;background:rgba(255,205,120,.85);transform:rotate(3deg);border-radius:4px;background-image:repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.35) 8px 16px)}
+    .card .small{font-weight:800;color:#e0788f;font-size:.95rem}
+    .card h2{font-family:'Caveat',cursive;font-size:clamp(2.5rem,11vw,3.2rem);line-height:1;margin:8px 0 14px;color:#d23f67}
+    .card p{line-height:1.6;font-weight:600;margin-bottom:24px;font-size:.96rem;min-height:72px}
+    .btns{display:flex;gap:14px;justify-content:center;min-height:56px}
+    button.action-btn{font:800 1.05rem 'Nunito',sans-serif;border:0;border-radius:999px;padding:15px 32px;cursor:pointer;transition:background .2s}
+    #yes{background:#ff6f8f;color:#fff;box-shadow:0 8px 0 #d8486c;margin-bottom:8px}
+    #yes:hover{background:#ff5a7e}
+    #no{background:#ffe7c4;color:#a0663c;box-shadow:0 8px 0 #f1cf9c;margin-bottom:8px}
+
+    #done .big{font-size:100px;animation:hop 1s infinite}
+    @keyframes hop{50%{transform:translateY(-22px) scale(1.08)}}
+    #done h2{font-family:'Caveat',cursive;font-size:clamp(3.2rem,15vw,4.6rem);color:#d23f67;line-height:1}
+    #done p{margin-top:12px;font-weight:700;max-width:310px;line-height:1.6}
+    .note{display:inline-block;margin-top:20px;padding:12px 24px;background:#fffaf3;border-radius:999px;font-weight:800;color:#d23f67;text-decoration:none;transform:rotate(2deg);box-shadow:0 6px 14px rgba(210,80,100,.25);transition:transform .2s}
+    .note:hover{transform:rotate(0deg) scale(1.05)}
+  </style>
+</head>
+<body>
+
+  <audio id="bgm" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="music-btn" title="Matikan/Nyalakan Musik">🔊</button>
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <canvas id="fx"></canvas>
+
+  <!-- Layar 1: Intro -->
+  <section class="screen" id="intro" role="button" tabindex="0">
+    <div class="gift">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" />
+      </svg>
+    </div>
+    <h1>Psst, ada sesuatu<br>buat kita ini</h1>
+    <p>pencet ki nah</p>
+  </section>
+
+  <!-- Layar 2: Ungkapan & Pertanyaan -->
+  <section class="screen hidden" id="ask">
+    <div class="card">
+      <div class="tape"></div>
+      <div class="small">jujur-jujuran mi deh</div>
+      <h2>Kayaknya suka<br>ka sama kita ini</h2>
+      <p id="typed-text"></p>
+      <div class="btns">
+        <button class="action-btn" id="yes">Mau💖</button>
+        <button class="action-btn" id="no">Hmm pikir dulu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layar 3: Jawaban Diterima -->
+  <section class="screen hidden" id="done">
+    <div class="big">💛</div>
+    <h2>Asik, diterima mka ini toh!</h2>
+    <p>Kabari ka di WA nah</p>
+    <a class="note" href="https://wa.me/6285756270721?text=Sudah%20kubuka%20webnya" target="_blank">Chat ka di WA ✿</a>
+  </section>
+
+  <script>
+    const cv=document.getElementById('fx'),c=cv.getContext('2d');let W,H,fast=1;
+    function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener('resize',size);
+    const cols=['#ff8fa5','#ffb8c4','#ffd27a','#ffffff','#ffa98a'];
+    function mk(y){return{x:Math.random()*W,y:y??Math.random()*H,s:8+Math.random()*12,v:.5+Math.random()*.8,w:Math.random()*6,ws:.008+Math.random()*.015,r:Math.random()*6,c:cols[Math.random()*5|0],o:.55+Math.random()*.4,h:Math.random()<.3}}
+    let ps=Array.from({length:30},()=>mk());
+    function petal(p){c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.globalAlpha=p.o;
+      if(p.h){c.scale(p.s/12,p.s/12);c.beginPath();c.moveTo(0,4);c.bezierCurveTo(-8,-2,-5,-9,0,-4);c.bezierCurveTo(5,-9,8,-2,0,4);c.fill()}
+      else{c.beginPath();c.ellipse(0,0,p.s*.5,p.s*.8,0,0,6.283);c.fill()}c.restore()}
+    (function tick(){c.clearRect(0,0,W,H);for(const p of ps){p.y+=p.v*fast;p.w+=p.ws;p.x+=Math.sin(p.w)*.9;p.r+=.012;if(p.y>H+20)Object.assign(p,mk(-20));petal(p)}requestAnimationFrame(tick)})();
+
+    function show(a,b){document.getElementById(a).classList.add('hidden');document.getElementById(b).classList.remove('hidden')}
+
+    const msg = "Karena tiap cerita atau jalan sama kita toh selalu asyik dan nyambung. Bagaimana kalau kita jalani ini lebih dari sekadar teman?";
+    let idx = 0, started = false;
+    function typeWriter() {
+      if (idx < msg.length) {
+        document.getElementById('typed-text').textContent += msg.charAt(idx);
+        idx++;
+        setTimeout(typeWriter, 32);
+      }
+    }
+
+    const intro = document.getElementById('intro');
+    const bgm = document.getElementById('bgm');
+    const musicBtn = document.getElementById('music-btn');
+    let isMuted = false;
+
+    function bukaKartu(e) {
+      if (e) e.preventDefault();
+      if (started) return;
+      started = true;
+
+      try {
+        const playPromise = bgm.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
+      } catch (err) {}
+
+      musicBtn.style.display = 'grid';
+      show('intro', 'ask');
+      setTimeout(typeWriter, 350);
+    }
+
+    intro.addEventListener('click', bukaKartu);
+    intro.addEventListener('touchstart', bukaKartu, {passive: false});
+
+    musicBtn.onclick = () => {
+      isMuted = !isMuted;
+      bgm.muted = isMuted;
+      musicBtn.textContent = isMuted ? '🔇' : '🔊';
+    };
+
+    const no=document.getElementById('no'),lbl=['Hmm pikir dulu','Yakin ki?','Coba pencet sebelahnya','Jangan begitu deh','Gas mi saja nah?'];let n=0;
+    function dodge(e){
+      e&&e.preventDefault();
+      n++;
+      no.textContent=lbl[n%lbl.length];
+      no.style.transition='transform .35s cubic-bezier(.3,1.6,.5,1)';
+      no.style.transform=`translate(${(Math.random()-.5)*130}px,${(Math.random()-.5)*70}px) scale(${Math.max(.55,1-n*.08)})`;
+    }
+    no.addEventListener('mouseenter',dodge);
+    no.addEventListener('touchstart',dodge,{passive:false});
+    no.onclick=dodge;
+
+    document.getElementById('yes').onclick=()=>{
+      ps.push(...Array.from({length:80},()=>{const p=mk(-Math.random()*H);p.h=Math.random()<.6;return p}));
+      fast=2.2;
+      show('ask','done');
+    };
+  </script>
+</body>
+</html>
