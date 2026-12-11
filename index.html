@@ -134,9 +134,7 @@
       transform:rotate(var(--r,0deg))
     }
 
-    /* =========================================================
-       MODAL LIGHTBOX POLAROID (DIPERBARUI DENGAN POIN 1 & 3)
-       ========================================================= */
+    /* Modal Lightbox Polaroid */
     #lightbox{
       position:fixed;inset:0;z-index:40;
       background:rgba(70,25,38,.75);backdrop-filter:blur(7px);
@@ -166,7 +164,7 @@
       to{box-shadow:0 0 34px rgba(255,85,130,.85),0 0 60px rgba(255,190,205,.4),0 24px 50px rgba(0,0,0,.45)}
     }
 
-    /* Poin 1: Washi Tape di bagian atas lightbox */
+    /* Washi Tape di bagian atas lightbox */
     .lb-tape{
       position:absolute;top:-13px;left:50%;width:104px;height:26px;margin-left:-52px;
       background:rgba(255,195,120,.9);transform:rotate(-2.5deg);border-radius:4px;
@@ -174,7 +172,7 @@
       box-shadow:0 3px 6px rgba(160,80,60,.18);z-index:5;pointer-events:none;
     }
 
-    /* Poin 1: Stiker lucu di sudut bingkai */
+    /* Stiker lucu di sudut bingkai */
     .lb-sticker{
       position:absolute;font-size:26px;z-index:6;pointer-events:none;
       filter:drop-shadow(0 4px 6px rgba(180,50,80,.25));
@@ -187,7 +185,7 @@
       to{transform:rotate(calc(var(--sr) + 8deg)) scale(1.08)}
     }
 
-    /* Poin 1: Bingkai foto & siku-siku album foto klasik (Photo Corners) */
+    /* Bingkai foto & siku-siku album foto klasik */
     .lb-frame{
       position:relative;padding:5px;background:#fff;border-radius:12px;
       border:1.5px dashed #ffb8c8;
@@ -210,7 +208,6 @@
       width:100%;height:100%;object-fit:cover;display:block;
       transition:opacity .25s ease, transform .35s ease;
     }
-    /* Kilauan bintang halus di pojok foto lightbox */
     .lb-img-wrap::after{
       content:"✦";position:absolute;top:8px;right:10px;
       color:#fff6b3;font-size:20px;pointer-events:none;
@@ -218,7 +215,7 @@
       animation:sparkle 1.8s ease-in-out infinite;
     }
 
-    /* Poin 3: Tombol Navigasi Kiri & Kanan */
+    /* Tombol Navigasi Kiri & Kanan */
     .lb-nav{
       position:absolute;top:50%;transform:translateY(-50%);z-index:8;
       width:34px;height:34px;border-radius:50%;border:1.5px solid #ffd0d8;
@@ -233,7 +230,6 @@
     .lb-prev{left:-12px}
     .lb-next{right:-12px}
 
-    /* Indikator nomor foto (1 / 4) */
     .lb-counter{
       display:inline-block;margin-top:10px;padding:2px 10px;border-radius:999px;
       background:#ffe6ec;color:#d23f67;font-size:.72rem;font-weight:800;
@@ -245,7 +241,6 @@
       display:flex;align-items:center;justify-content:center;
     }
 
-    /* Poin 3: Bar bawah (Tombol Love interaktif & petunjuk tutup) */
     .lb-footer{
       margin-top:8px;display:flex;align-items:center;justify-content:space-between;
       gap:8px;padding-top:8px;border-top:1px dashed #f3cfd7;
@@ -269,7 +264,6 @@
       font-size:.72rem;font-weight:800;color:#a0663c;opacity:.8;cursor:pointer;
     }
 
-    /* Partikel hati meledak di dalam lightbox saat tombol Love diklik */
     .lb-burst-heart{
       position:absolute;pointer-events:none;z-index:20;font-size:18px;
       animation:lbHeartFly .95s ease-out forwards;
@@ -563,19 +557,16 @@
     <div class="photo-hint">✨ Ketuk foto di sudut buat lihat ceritanya</div>
   </section>
 
-  <!-- Modal Lightbox saat foto polaroid diklik (Sudah dilengkapi Poin 1 & Poin 3) -->
+  <!-- Modal Lightbox saat foto polaroid diklik -->
   <div id="lightbox">
     <div class="lb-card" id="lb-card">
-      <!-- Poin 1: Washi Tape & Stiker Sudut -->
       <div class="lb-tape"></div>
       <span class="lb-sticker st-tl">🌸</span>
       <span class="lb-sticker st-br">💌</span>
 
-      <!-- Poin 3: Tombol Navigasi Geser Foto -->
       <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Foto sebelumnya">‹</button>
       <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Foto berikutnya">›</button>
 
-      <!-- Poin 1: Bingkai Foto dengan Siku Klasik -->
       <div class="lb-frame">
         <span class="lb-corner c-tl"></span>
         <span class="lb-corner c-tr"></span>
@@ -587,7 +578,6 @@
       <div class="lb-counter" id="lb-counter">Kenangan 1 / 4</div>
       <div class="lb-caption" id="lb-caption"></div>
 
-      <!-- Poin 3: Tombol Love Interaktif & Petunjuk Tutup -->
       <div class="lb-footer">
         <button class="lb-love-btn" id="lb-love" type="button">💖 Suka foto ini</button>
         <span class="lb-close" id="lb-close-btn">Ketuk luar untuk tutup ✕</span>
@@ -841,9 +831,7 @@
       show('ask','done');
     };
 
-    /* =========================================================
-       INTERAKSI LIGHTBOX POLAROID (SLIDE + SWIPE + TOMBOL LOVE)
-       ========================================================= */
+    /* Interaksi Lightbox Polaroid (Slide + Swipe + Tombol Love) */
     const lightbox = document.getElementById('lightbox');
     const lbCard = document.getElementById('lb-card');
     const lbMedia = document.getElementById('lb-media');
@@ -893,10 +881,8 @@
       });
     });
 
-    /* Klik di dalam kartu tidak langsung menutup lightbox */
     lbCard.addEventListener('click', (e) => e.stopPropagation());
 
-    /* Navigasi tombol panah kiri & kanan */
     lbPrev.addEventListener('click', (e) => {
       e.stopPropagation();
       openSlide(currentSlide - 1);
@@ -906,7 +892,6 @@
       openSlide(currentSlide + 1);
     });
 
-    /* Dukungan geser (swipe) di layar HP untuk pindah foto */
     let touchStartX = 0;
     lbCard.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].clientX;
@@ -920,7 +905,6 @@
       }
     }, {passive:true});
 
-    /* Tombol Love interaktif dengan ledakan hati */
     lbLove.addEventListener('click', (e) => {
       e.stopPropagation();
       likedPhotos.add(currentSlide);
@@ -947,7 +931,6 @@
       }
     });
 
-    /* Tutup lightbox saat klik area gelap di luar kartu atau tombol tutup */
     lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
     lbCloseBtn.addEventListener('click', () => lightbox.classList.remove('open'));
 
