@@ -134,38 +134,154 @@
       transform:rotate(var(--r,0deg))
     }
 
-    /* Modal Lightbox Polaroid */
+    /* =========================================================
+       MODAL LIGHTBOX POLAROID (DIPERBARUI DENGAN POIN 1 & 3)
+       ========================================================= */
     #lightbox{
       position:fixed;inset:0;z-index:40;
-      background:rgba(70,25,38,.72);backdrop-filter:blur(6px);
+      background:rgba(70,25,38,.75);backdrop-filter:blur(7px);
       display:flex;align-items:center;justify-content:center;padding:20px;
       opacity:0;visibility:hidden;transition:opacity .35s, visibility .35s;
     }
     #lightbox.open{opacity:1;visibility:visible}
+
     .lb-card{
-      background:#fffaf3;padding:14px 14px 22px;border-radius:16px;
-      width:min(320px,86vw);text-align:center;
-      box-shadow:0 24px 50px rgba(0,0,0,.4);
+      position:relative;
+      background:linear-gradient(180deg,#fffdf9 0%,#fff4eb 100%);
+      padding:18px 16px 20px;border-radius:20px;
+      width:min(330px,86vw);text-align:center;
+      border:2px solid #ffd5df;
+      box-shadow:
+        0 0 25px rgba(255,111,143,.55),
+        0 24px 50px rgba(0,0,0,.45);
       transform:scale(.8) rotate(-2deg);
       transition:transform .4s cubic-bezier(.3,1.5,.5,1);
     }
-    #lightbox.open .lb-card{transform:scale(1) rotate(0deg)}
+    #lightbox.open .lb-card{
+      transform:scale(1) rotate(0deg);
+      animation:lbGlow 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes lbGlow{
+      from{box-shadow:0 0 18px rgba(255,111,143,.45),0 24px 50px rgba(0,0,0,.45)}
+      to{box-shadow:0 0 34px rgba(255,85,130,.85),0 0 60px rgba(255,190,205,.4),0 24px 50px rgba(0,0,0,.45)}
+    }
+
+    /* Poin 1: Washi Tape di bagian atas lightbox */
+    .lb-tape{
+      position:absolute;top:-13px;left:50%;width:104px;height:26px;margin-left:-52px;
+      background:rgba(255,195,120,.9);transform:rotate(-2.5deg);border-radius:4px;
+      background-image:repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.4) 8px 16px);
+      box-shadow:0 3px 6px rgba(160,80,60,.18);z-index:5;pointer-events:none;
+    }
+
+    /* Poin 1: Stiker lucu di sudut bingkai */
+    .lb-sticker{
+      position:absolute;font-size:26px;z-index:6;pointer-events:none;
+      filter:drop-shadow(0 4px 6px rgba(180,50,80,.25));
+      animation:stickerBob 2.6s ease-in-out infinite alternate;
+    }
+    .lb-sticker.st-tl{top:-14px;left:-12px;--sr:-14deg}
+    .lb-sticker.st-br{bottom:46px;right:-14px;--sr:12deg;animation-delay:-1.2s}
+    @keyframes stickerBob{
+      from{transform:rotate(var(--sr)) scale(.95)}
+      to{transform:rotate(calc(var(--sr) + 8deg)) scale(1.08)}
+    }
+
+    /* Poin 1: Bingkai foto & siku-siku album foto klasik (Photo Corners) */
+    .lb-frame{
+      position:relative;padding:5px;background:#fff;border-radius:12px;
+      border:1.5px dashed #ffb8c8;
+      box-shadow:inset 0 0 8px rgba(255,150,170,.2);
+    }
+    .lb-corner{
+      position:absolute;width:18px;height:18px;z-index:4;pointer-events:none;
+      border-color:#ff7a98;border-style:solid;
+    }
+    .lb-corner.c-tl{top:-2px;left:-2px;border-width:3px 0 0 3px;border-top-left-radius:6px}
+    .lb-corner.c-tr{top:-2px;right:-2px;border-width:3px 3px 0 0;border-top-right-radius:6px}
+    .lb-corner.c-bl{bottom:-2px;left:-2px;border-width:0 0 3px 3px;border-bottom-left-radius:6px}
+    .lb-corner.c-br{bottom:-2px;right:-2px;border-width:0 3px 3px 0;border-bottom-right-radius:6px}
+
     .lb-img-wrap{
-      width:100%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;
+      position:relative;width:100%;aspect-ratio:1/1;border-radius:8px;overflow:hidden;
       background:#ffe3e8;display:grid;place-items:center;color:#e0788f;font-size:2rem;
     }
-    .lb-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .lb-img-wrap img{
+      width:100%;height:100%;object-fit:cover;display:block;
+      transition:opacity .25s ease, transform .35s ease;
+    }
+    /* Kilauan bintang halus di pojok foto lightbox */
+    .lb-img-wrap::after{
+      content:"✦";position:absolute;top:8px;right:10px;
+      color:#fff6b3;font-size:20px;pointer-events:none;
+      text-shadow:0 0 8px #ff4d85,0 0 14px #fff;
+      animation:sparkle 1.8s ease-in-out infinite;
+    }
+
+    /* Poin 3: Tombol Navigasi Kiri & Kanan */
+    .lb-nav{
+      position:absolute;top:50%;transform:translateY(-50%);z-index:8;
+      width:34px;height:34px;border-radius:50%;border:1.5px solid #ffd0d8;
+      background:rgba(255,250,243,.92);color:#d23f67;
+      font:800 1.15rem 'Nunito',sans-serif;line-height:1;
+      display:grid;place-items:center;cursor:pointer;
+      box-shadow:0 4px 12px rgba(180,50,80,.28);
+      transition:transform .2s, background .2s;
+    }
+    .lb-nav:hover{background:#ff6f8f;color:#fff;transform:translateY(-50%) scale(1.08)}
+    .lb-nav:active{transform:translateY(-50%) scale(.92)}
+    .lb-prev{left:-12px}
+    .lb-next{right:-12px}
+
+    /* Indikator nomor foto (1 / 4) */
+    .lb-counter{
+      display:inline-block;margin-top:10px;padding:2px 10px;border-radius:999px;
+      background:#ffe6ec;color:#d23f67;font-size:.72rem;font-weight:800;
+    }
+
     .lb-caption{
-      font-family:'Caveat',cursive;font-size:1.65rem;color:#d23f67;
-      margin-top:12px;line-height:1.15;
+      font-family:'Caveat',cursive;font-size:1.68rem;color:#d23f67;
+      margin-top:6px;line-height:1.15;min-height:2.3em;
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    /* Poin 3: Bar bawah (Tombol Love interaktif & petunjuk tutup) */
+    .lb-footer{
+      margin-top:8px;display:flex;align-items:center;justify-content:space-between;
+      gap:8px;padding-top:8px;border-top:1px dashed #f3cfd7;
+    }
+    .lb-love-btn{
+      border:0;border-radius:999px;padding:6px 14px;cursor:pointer;
+      background:linear-gradient(135deg,#ff85a1,#ff5c84);color:#fff;
+      font:800 .78rem 'Nunito',sans-serif;
+      box-shadow:0 4px 10px rgba(255,90,130,.35);
+      display:inline-flex;align-items:center;gap:5px;
+      transition:transform .2s cubic-bezier(.3,1.5,.5,1);
+    }
+    .lb-love-btn:active{transform:scale(.88)}
+    .lb-love-btn.liked{animation:heartPop .4s ease}
+    @keyframes heartPop{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.24)}
+      100%{transform:scale(1)}
     }
     .lb-close{
-      margin-top:10px;font-size:.76rem;font-weight:800;color:#a0663c;opacity:.75;
+      font-size:.72rem;font-weight:800;color:#a0663c;opacity:.8;cursor:pointer;
+    }
+
+    /* Partikel hati meledak di dalam lightbox saat tombol Love diklik */
+    .lb-burst-heart{
+      position:absolute;pointer-events:none;z-index:20;font-size:18px;
+      animation:lbHeartFly .95s ease-out forwards;
+    }
+    @keyframes lbHeartFly{
+      0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}
+      100%{opacity:0;transform:translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(1.35) rotate(var(--br))}
     }
 
     /* Jejak sentuhan / kursor hati */
     .touch-heart{
-      position:fixed;pointer-events:none;z-index:35;
+      position:fixed;pointer-events:none;z-index:55;
       font-size:16px;animation:floatTouch 1s ease-out forwards;
     }
     @keyframes floatTouch{
@@ -359,6 +475,8 @@
       .card{width:92vw;padding:24px 14px 18px}
       button.action-btn{font-size:.82rem;padding:10px 16px}
       .btns{gap:8px}
+      .lb-prev{left:-8px}
+      .lb-next{right:-8px}
     }
 
     /* Penyesuaian layar HP pendek */
@@ -445,12 +563,35 @@
     <div class="photo-hint">✨ Ketuk foto di sudut buat lihat ceritanya</div>
   </section>
 
-  <!-- Modal Lightbox saat foto polaroid diklik -->
+  <!-- Modal Lightbox saat foto polaroid diklik (Sudah dilengkapi Poin 1 & Poin 3) -->
   <div id="lightbox">
-    <div class="lb-card">
-      <div class="lb-img-wrap" id="lb-media"></div>
+    <div class="lb-card" id="lb-card">
+      <!-- Poin 1: Washi Tape & Stiker Sudut -->
+      <div class="lb-tape"></div>
+      <span class="lb-sticker st-tl">🌸</span>
+      <span class="lb-sticker st-br">💌</span>
+
+      <!-- Poin 3: Tombol Navigasi Geser Foto -->
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Foto sebelumnya">‹</button>
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Foto berikutnya">›</button>
+
+      <!-- Poin 1: Bingkai Foto dengan Siku Klasik -->
+      <div class="lb-frame">
+        <span class="lb-corner c-tl"></span>
+        <span class="lb-corner c-tr"></span>
+        <span class="lb-corner c-bl"></span>
+        <span class="lb-corner c-br"></span>
+        <div class="lb-img-wrap" id="lb-media"></div>
+      </div>
+
+      <div class="lb-counter" id="lb-counter">Kenangan 1 / 4</div>
       <div class="lb-caption" id="lb-caption"></div>
-      <div class="lb-close">Ketuk di mana saja untuk tutup</div>
+
+      <!-- Poin 3: Tombol Love Interaktif & Petunjuk Tutup -->
+      <div class="lb-footer">
+        <button class="lb-love-btn" id="lb-love" type="button">💖 Suka foto ini</button>
+        <span class="lb-close" id="lb-close-btn">Ketuk luar untuk tutup ✕</span>
+      </div>
     </div>
   </div>
 
@@ -669,7 +810,6 @@
       n++;
       no.textContent = lbl[n%lbl.length];
 
-      /* Membesarkan tombol Mau melalui font-size & padding agar layout Flexbox tetap rapi */
       const isSmallPhone = innerWidth < 400;
       const step = Math.min(n, 6);
       const baseFont = isSmallPhone ? 0.88 : 0.95;
@@ -679,13 +819,11 @@
       yes.style.fontSize = (baseFont + step * (isSmallPhone ? 0.045 : 0.06)) + 'rem';
       yes.style.padding = `${basePadY + step * 1.4}px ${basePadX + step * 2.8}px`;
 
-      /* Batas gerak tombol No agar tetap aman di layar HP kecil & tidak menabrak tombol Mau */
       const maxX = isSmallPhone ? Math.min(48, innerWidth * 0.13) : Math.min(80, innerWidth * 0.2);
       const maxY = isSmallPhone ? Math.min(34, innerHeight * 0.05) : Math.min(50, innerHeight * 0.07);
 
-      /* Hindari menggeser ke atas terlalu tinggi agar tidak menutupi teks kartu */
       const offsetX = (Math.random() * 2 - 1) * maxX;
-      const offsetY = (Math.random() * 1.3 - 0.3) * maxY; // cenderung ke samping atau bawah
+      const offsetY = (Math.random() * 1.3 - 0.3) * maxY;
       const noScale = Math.max(0.72, 1 - step * 0.045);
 
       no.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${noScale})`;
@@ -703,31 +841,115 @@
       show('ask','done');
     };
 
-    /* Interaksi Lightbox Polaroid (Ketuk foto untuk memperbesar) */
+    /* =========================================================
+       INTERAKSI LIGHTBOX POLAROID (SLIDE + SWIPE + TOMBOL LOVE)
+       ========================================================= */
     const lightbox = document.getElementById('lightbox');
+    const lbCard = document.getElementById('lb-card');
     const lbMedia = document.getElementById('lb-media');
     const lbCaption = document.getElementById('lb-caption');
+    const lbCounter = document.getElementById('lb-counter');
+    const lbPrev = document.getElementById('lb-prev');
+    const lbNext = document.getElementById('lb-next');
+    const lbLove = document.getElementById('lb-love');
+    const lbCloseBtn = document.getElementById('lb-close-btn');
 
-    document.querySelectorAll('#ask .pol.sc').forEach(pol => {
+    const polList = Array.from(document.querySelectorAll('#ask .pol.sc'));
+    let currentSlide = 0;
+    const likedPhotos = new Set();
+
+    function updateLoveButton(){
+      if(likedPhotos.has(currentSlide)){
+        lbLove.textContent = '❤️ Disukai!';
+      }else{
+        lbLove.textContent = '💖 Suka foto ini';
+      }
+    }
+
+    function openSlide(index){
+      currentSlide = (index + polList.length) % polList.length;
+      const pol = polList[currentSlide];
+      const img = pol.querySelector('img');
+
+      lbMedia.innerHTML = '';
+      if(img && img.style.display !== 'none' && img.complete && img.naturalWidth > 0){
+        const clone = document.createElement('img');
+        clone.src = img.src;
+        lbMedia.appendChild(clone);
+      }else{
+        lbMedia.textContent = '♡';
+      }
+
+      lbCaption.textContent = pol.dataset.caption || 'Kenangan manis kita 💖';
+      lbCounter.textContent = `Kenangan ${currentSlide + 1} / ${polList.length}`;
+      updateLoveButton();
+      lightbox.classList.add('open');
+    }
+
+    polList.forEach((pol, i) => {
       pol.addEventListener('click', (e) => {
         e.stopPropagation();
-        const img = pol.querySelector('img');
-        lbMedia.innerHTML = '';
-        if(img && img.style.display !== 'none' && img.complete && img.naturalWidth > 0){
-          const clone = document.createElement('img');
-          clone.src = img.src;
-          lbMedia.appendChild(clone);
-        }else{
-          lbMedia.textContent = '♡';
-        }
-        lbCaption.textContent = pol.dataset.caption || 'Kenangan manis kita 💖';
-        lightbox.classList.add('open');
+        openSlide(i);
       });
     });
 
-    lightbox.addEventListener('click', () => {
-      lightbox.classList.remove('open');
+    /* Klik di dalam kartu tidak langsung menutup lightbox */
+    lbCard.addEventListener('click', (e) => e.stopPropagation());
+
+    /* Navigasi tombol panah kiri & kanan */
+    lbPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openSlide(currentSlide - 1);
     });
+    lbNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openSlide(currentSlide + 1);
+    });
+
+    /* Dukungan geser (swipe) di layar HP untuk pindah foto */
+    let touchStartX = 0;
+    lbCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, {passive:true});
+
+    lbCard.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if(Math.abs(diff) > 45){
+        if(diff < 0) openSlide(currentSlide + 1);
+        else openSlide(currentSlide - 1);
+      }
+    }, {passive:true});
+
+    /* Tombol Love interaktif dengan ledakan hati */
+    lbLove.addEventListener('click', (e) => {
+      e.stopPropagation();
+      likedPhotos.add(currentSlide);
+      updateLoveButton();
+
+      lbLove.classList.remove('liked');
+      void lbLove.offsetWidth;
+      lbLove.classList.add('liked');
+
+      const icons = ['💖','💕','✨','❤️','🌸'];
+      for(let i = 0; i < 14; i++){
+        const h = document.createElement('span');
+        h.className = 'lb-burst-heart';
+        h.textContent = icons[i % icons.length];
+        h.style.left = '50%';
+        h.style.top = '45%';
+        const angle = (Math.PI * 2 * i) / 14;
+        const dist = 55 + Math.random() * 65;
+        h.style.setProperty('--bx', Math.cos(angle) * dist + 'px');
+        h.style.setProperty('--by', (Math.sin(angle) * dist - 20) + 'px');
+        h.style.setProperty('--br', (Math.random() * 60 - 30) + 'deg');
+        lbCard.appendChild(h);
+        setTimeout(() => h.remove(), 950);
+      }
+    });
+
+    /* Tutup lightbox saat klik area gelap di luar kartu atau tombol tutup */
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    lbCloseBtn.addEventListener('click', () => lightbox.classList.remove('open'));
 
     /* Memuat foto1 sampai foto4 dengan beberapa ekstensi */
     const POS = ['50% 35%','50% 25%','50% 40%','50% 35%'];
